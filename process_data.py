@@ -41,6 +41,9 @@ def get_inputs_and_outputs():
     inputs = data.drop(["Target"], axis=1)
     outputs = data["Target"]
 
+    print("Proportions of outputs:")
+    print(outputs.value_counts(normalize=True))
+
     inputs = encode_inputs(inputs)
 
     return inputs, outputs
