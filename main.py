@@ -12,4 +12,8 @@ clf = train_classifier(training_inputs, training_outputs)
 
 from sklearn.metrics import accuracy_score
 
-print(accuracy_score(clf.predict(validation_inputs), validation_outputs))
+print("Accuracy score on validation inputs:")
+
+score = accuracy_score(clf.predict(validation_inputs), validation_outputs)
+
+print(round(score * 100, ndigits=2), "%", sep="")

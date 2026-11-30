@@ -5,6 +5,8 @@ def train_classifier(inputs, outputs):
 
     clf = HistGradientBoostingClassifier()
 
+    print("Training classifier on dataset...")
     clf.fit(inputs, outputs)
+    print("Finished!")
 
     return clf
