@@ -5,6 +5,6 @@ import pandas as pd
 def get_data():
     path_to_downloaded_dataset = download_dataset()
 
-    dataset = pd.read_csv(path_to_downloaded_dataset + "/kidney_disease_dataset.csv")
+    dataset = pd.read_csv(path_to_downloaded_dataset + "/CKD_NHANES_2021_2023.csv")
 
     return dataset
