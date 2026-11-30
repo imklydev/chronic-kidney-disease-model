@@ -10,10 +10,10 @@ from train_classifier import train_classifier
 
 clf = train_classifier(training_inputs, training_outputs)
 
-from sklearn.metrics import f1_score
+from sklearn.metrics import accuracy_score
 
-print("F1 score on validation inputs:")
+print("Accuracy score on validation inputs:")
 
-score = f1_score(clf.predict(validation_inputs), validation_outputs, average='macro')
+score = accuracy_score(clf.predict(validation_inputs), validation_outputs)
 
-print(score)
+print(round(score * 100, ndigits=2), "%", sep="")
