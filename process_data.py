@@ -36,6 +36,8 @@ def encode_inputs(inputs):
 def get_inputs_and_outputs():
     data = get_data()
 
+    print(f"There are {len(data)} samples in the training dataset.")
+
     inputs = data.drop(["Target"], axis=1)
     outputs = data["Target"]
 
