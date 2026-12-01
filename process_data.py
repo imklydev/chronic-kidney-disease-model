@@ -6,12 +6,12 @@ def encode_inputs(inputs):
 
     from sklearn.preprocessing import OneHotEncoder
 
-    # One hot encode every column that is not numerical
-    cols_to_encode = inputs.select_dtypes(include="object").columns.tolist()
+    # One hot encode every column that is not numerical + certain ordinal cols
+    cols_to_encode = inputs.select_dtypes(include="object").columns.tolist() + ["ever_smoked", "current_smoker", "diabetes_diagnosed", "insulin_use"]
 
     encoder = OneHotEncoder(sparse_output=False)
 
-    encoded_cols = pd.DataFrame(encoder.fit_transform(inputs[cols_to_encode]), columns=encoder.get_feature_names_out(cols_to_encode))
+    encoded_cols = pd.DataFrame(encoder.fit_transform(inputs[cols_to_encode]), columns=encoder.get_feature_names_out(cols_to_encode), index=inputs.index)
 
     encoded_inputs = pd.concat([inputs.drop(cols_to_encode, axis=1),
                                 encoded_cols], axis=1)
@@ -20,6 +20,8 @@ def encode_inputs(inputs):
 
 def get_inputs_and_outputs():
     data = get_data()
+
+    data = data[(data["age"] >= 18) & data["egfr"].notna()]
 
     print(f"There are {len(data)} samples in the training dataset.")
 
