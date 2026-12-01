@@ -4,10 +4,13 @@ A machine learning project made to predict a person's current CKD status, using 
 > **This is a learning project, not a medical tool.** It's not that great.
 
 ## What is CKD?
-Chronic kidney disease is a long-term condition where the kidneys gradually lose their ability to filter waste from the blood. Doctors normally diagnose it with blood and urine tests, which is exactly why a model that can predict it using only simple questions about the patient is interesting.
+Chronic kidney disease is a long-term condition where the kidneys gradually lose their ability to filter waste from the blood. It's normally diagnosed with blood and urine tests.
 
 ## How it works
-The dataset includes values like eGFR and serum creatinine, which are used in the formula that defines the CKD stage. A model trained on those would just be a slower, slightly worse copy of that formula, so I left them out.
+
+The model is a [**HistGradientBoostingClassifier**](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html), trained on a cleaned up version of the [dataset](https://www.kaggle.com/datasets/alitaqishah/ckd-nhanes-2021-2023-staged-kidney-disease).
+
+The dataset includes values like eGFR and serum creatinine, which are used in the formula that defines the CKD stage. A model trained on those would simply be a slower, slightly worse copy of that formula, so they were left out.
 
 Instead, the model only sees features that can be collected in a couple of minutes of questions:
 
@@ -17,13 +20,12 @@ Instead, the model only sees features that can be collected in a couple of minut
 - Whether the person has ever smoked, and whether they currently smoke
 
 The data is filtered and cleaned so that only adults (18+) with a known eGFR are kept.
-Categorical columns are one-hot encoded, the data is split 70/30 into training and validation sets, and a classifier ([**HistGradientBoostingClassifier**](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html)) is trained to predict whether CKD is present.
 
 ## Current results
 
 The model gets around **72-74%** accuracy on the validation set.
 
-A dummy model that always predicts the most common class would score about **53.2%**. This model is roughly 20 percentage points better than that, so it actually learned something from the data!
+A dummy model that always predicts the most common class would score about **53.2%**, so it actually learned something from the data!
 
 *For context, these are the proportions of the dataset:*
 
